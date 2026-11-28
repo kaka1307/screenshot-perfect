@@ -1,0 +1,5 @@
+CREATE POLICY studio_images_admin ON storage.objects FOR ALL TO authenticated USING(bucket_id='studio-images' AND (select public.has_role((select auth.uid()),'admin'))) WITH CHECK(bucket_id='studio-images' AND (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY booking_references_admin ON storage.objects FOR SELECT TO authenticated USING(bucket_id='booking-references' AND (select public.has_role((select auth.uid()),'admin')));
+CREATE OR REPLACE FUNCTION public.schedule_lock() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN PERFORM pg_advisory_xact_lock(778811); RETURN NULL; END $$;
+CREATE TRIGGER lock_settings BEFORE UPDATE ON public.site_settings FOR EACH STATEMENT EXECUTE FUNCTION public.schedule_lock();
+CREATE TRIGGER lock_artists BEFORE UPDATE OR DELETE ON public.artists FOR EACH STATEMENT EXECUTE FUNCTION public.schedule_lock();
