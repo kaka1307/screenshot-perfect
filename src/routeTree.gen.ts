@@ -10,33 +10,230 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AgendamentoRouteImport } from './routes/agendamento'
+import { Route as AgendarRouteImport } from './routes/agendar'
+import { Route as ArtistasRouteImport } from './routes/artistas'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AvaliacoesRouteImport } from './routes/avaliacoes'
+import { Route as EnqueteRouteImport } from './routes/enquete'
+import { Route as EstilosRouteImport } from './routes/estilos'
+import { Route as IndexRouteImport } from './routes/index_'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as ArtistasSlugRouteImport } from './routes/artistas.$slug'
+import { Route as EstilosSlugRouteImport } from './routes/estilos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendamentoRoute = AgendamentoRouteImport.update({
+  id: '/agendamento',
+  path: '/agendamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendarRoute = AgendarRouteImport.update({
+  id: '/agendar',
+  path: '/agendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtistasRoute = ArtistasRouteImport.update({
+  id: '/artistas',
+  path: '/artistas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvaliacoesRoute = AvaliacoesRouteImport.update({
+  id: '/avaliacoes',
+  path: '/avaliacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnqueteRoute = EnqueteRouteImport.update({
+  id: '/enquete',
+  path: '/enquete',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstilosRoute = EstilosRouteImport.update({
+  id: '/estilos',
+  path: '/estilos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/index_',
+  path: '/index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtistasSlugRoute = ArtistasSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ArtistasRoute,
+} as any)
+const EstilosSlugRoute = EstilosSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => EstilosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agendamento': typeof AgendamentoRoute
+  '/agendar': typeof AgendarRoute
+  '/artistas': typeof ArtistasRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/avaliacoes': typeof AvaliacoesRoute
+  '/enquete': typeof EnqueteRoute
+  '/estilos': typeof EstilosRouteWithChildren
+  '/index': typeof IndexRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sobre': typeof SobreRoute
+  '/artistas/$slug': typeof ArtistasSlugRoute
+  '/estilos/$slug': typeof EstilosSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agendamento': typeof AgendamentoRoute
+  '/agendar': typeof AgendarRoute
+  '/artistas': typeof ArtistasRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/avaliacoes': typeof AvaliacoesRoute
+  '/enquete': typeof EnqueteRoute
+  '/estilos': typeof EstilosRouteWithChildren
+  '/index': typeof IndexRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sobre': typeof SobreRoute
+  '/artistas/$slug': typeof ArtistasSlugRoute
+  '/estilos/$slug': typeof EstilosSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/agendamento': typeof AgendamentoRoute
+  '/agendar': typeof AgendarRoute
+  '/artistas': typeof ArtistasRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/avaliacoes': typeof AvaliacoesRoute
+  '/enquete': typeof EnqueteRoute
+  '/estilos': typeof EstilosRouteWithChildren
+  '/index_': typeof IndexRoute
+  '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sobre': typeof SobreRoute
+  '/artistas/$slug': typeof ArtistasSlugRoute
+  '/estilos/$slug': typeof EstilosSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/agendamento'
+    | '/agendar'
+    | '/artistas'
+    | '/auth'
+    | '/avaliacoes'
+    | '/enquete'
+    | '/estilos'
+    | '/index'
+    | '/portfolio'
+    | '/privacidade'
+    | '/reset-password'
+    | '/sobre'
+    | '/artistas/$slug'
+    | '/estilos/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/agendamento'
+    | '/agendar'
+    | '/artistas'
+    | '/auth'
+    | '/avaliacoes'
+    | '/enquete'
+    | '/estilos'
+    | '/index'
+    | '/portfolio'
+    | '/privacidade'
+    | '/reset-password'
+    | '/sobre'
+    | '/artistas/$slug'
+    | '/estilos/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/agendamento'
+    | '/agendar'
+    | '/artistas'
+    | '/auth'
+    | '/avaliacoes'
+    | '/enquete'
+    | '/estilos'
+    | '/index_'
+    | '/portfolio'
+    | '/privacidade'
+    | '/reset-password'
+    | '/sobre'
+    | '/artistas/$slug'
+    | '/estilos/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AgendamentoRoute: typeof AgendamentoRoute
+  AgendarRoute: typeof AgendarRoute
+  ArtistasRoute: typeof ArtistasRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  AvaliacoesRoute: typeof AvaliacoesRoute
+  EnqueteRoute: typeof EnqueteRoute
+  EstilosRoute: typeof EstilosRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  PortfolioRoute: typeof PortfolioRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SobreRoute: typeof SobreRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +245,152 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agendamento': {
+      id: '/agendamento'
+      path: '/agendamento'
+      fullPath: '/agendamento'
+      preLoaderRoute: typeof AgendamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agendar': {
+      id: '/agendar'
+      path: '/agendar'
+      fullPath: '/agendar'
+      preLoaderRoute: typeof AgendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artistas': {
+      id: '/artistas'
+      path: '/artistas'
+      fullPath: '/artistas'
+      preLoaderRoute: typeof ArtistasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avaliacoes': {
+      id: '/avaliacoes'
+      path: '/avaliacoes'
+      fullPath: '/avaliacoes'
+      preLoaderRoute: typeof AvaliacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enquete': {
+      id: '/enquete'
+      path: '/enquete'
+      fullPath: '/enquete'
+      preLoaderRoute: typeof EnqueteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estilos': {
+      id: '/estilos'
+      path: '/estilos'
+      fullPath: '/estilos'
+      preLoaderRoute: typeof EstilosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index_': {
+      id: '/index_'
+      path: '/index'
+      fullPath: '/index'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artistas/$slug': {
+      id: '/artistas/$slug'
+      path: '/$slug'
+      fullPath: '/artistas/$slug'
+      preLoaderRoute: typeof ArtistasSlugRouteImport
+      parentRoute: typeof ArtistasRoute
+    }
+    '/estilos/$slug': {
+      id: '/estilos/$slug'
+      path: '/$slug'
+      fullPath: '/estilos/$slug'
+      preLoaderRoute: typeof EstilosSlugRouteImport
+      parentRoute: typeof EstilosRoute
+    }
   }
 }
 
+interface ArtistasRouteChildren {
+  ArtistasSlugRoute: typeof ArtistasSlugRoute
+}
+
+const ArtistasRouteChildren: ArtistasRouteChildren = {
+  ArtistasSlugRoute: ArtistasSlugRoute,
+}
+
+const ArtistasRouteWithChildren = ArtistasRoute._addFileChildren(
+  ArtistasRouteChildren,
+)
+
+interface EstilosRouteChildren {
+  EstilosSlugRoute: typeof EstilosSlugRoute
+}
+
+const EstilosRouteChildren: EstilosRouteChildren = {
+  EstilosSlugRoute: EstilosSlugRoute,
+}
+
+const EstilosRouteWithChildren =
+  EstilosRoute._addFileChildren(EstilosRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AgendamentoRoute: AgendamentoRoute,
+  AgendarRoute: AgendarRoute,
+  ArtistasRoute: ArtistasRouteWithChildren,
+  AuthRoute: AuthRoute,
+  AvaliacoesRoute: AvaliacoesRoute,
+  EnqueteRoute: EnqueteRoute,
+  EstilosRoute: EstilosRouteWithChildren,
+  IndexRoute: IndexRoute,
+  PortfolioRoute: PortfolioRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SobreRoute: SobreRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

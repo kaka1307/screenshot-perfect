@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Public content is loaded through shared Query options and an RLS-scoped server read; this keeps SSR metadata and public projections safe.
+- Booking writes and lookups use validated server functions with hourly request limits and private reference uploads; customer rows are never exposed to anonymous Data API access.
+- All schedule writes acquire the same transaction advisory lock, and bookings have an overlap exclusion constraint; this prevents concurrency conflicts across reservations, blocks and availability edits.
+- Administrative server functions verify a user_roles row using the authenticated client before any operation; sign-in alone never grants privileges.
+- Studio photos are stored in a private bucket and public content reads sign only already-public row paths; this respects workspace restrictions on public buckets.

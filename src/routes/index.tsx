@@ -1,23 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute} from '@tanstack/react-router';
+import {HomePage} from '@/components/seven/public-pages';
+import {publicQuery,pageHead} from '@/lib/seven/data';
+export const Route=createFileRoute('/')({head:()=>pageHead('Seven Tattoo — Sua pele. Sua história. Nossa arte.','Transformamos ideias em arte permanente, com técnica, personalidade e precisão. Conheça a Seven Tattoo e solicite sua tatuagem.'),loader:({context})=>context.queryClient.ensureQueryData(publicQuery),component:HomePage});

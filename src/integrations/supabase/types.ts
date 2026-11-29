@@ -442,6 +442,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_update_booking: {
+        Args: { p_id: string; p_values: Json }
+        Returns: undefined
+      }
       available_slots: {
         Args: { p_artist: string; p_from: string; p_to: string }
         Returns: {
@@ -464,6 +468,10 @@ export type Database = {
       lookup_booking: {
         Args: { p_code: string; p_email: string }
         Returns: Json
+      }
+      set_artist_styles: {
+        Args: { p_artist: string; p_styles: string[] }
+        Returns: undefined
       }
     }
     Enums: {
