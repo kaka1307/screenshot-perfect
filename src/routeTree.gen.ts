@@ -18,7 +18,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvaliacoesRouteImport } from './routes/avaliacoes'
 import { Route as EnqueteRouteImport } from './routes/enquete'
 import { Route as EstilosRouteImport } from './routes/estilos'
-import { Route as IndexRouteImport } from './routes/index_'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -71,11 +70,6 @@ const EstilosRoute = EstilosRouteImport.update({
   path: '/estilos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/index_',
-  path: '/index',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
@@ -117,7 +111,6 @@ export interface FileRoutesByFullPath {
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
   '/estilos': typeof EstilosRouteWithChildren
-  '/index': typeof IndexRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -135,7 +128,6 @@ export interface FileRoutesByTo {
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
   '/estilos': typeof EstilosRouteWithChildren
-  '/index': typeof IndexRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -154,7 +146,6 @@ export interface FileRoutesById {
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
   '/estilos': typeof EstilosRouteWithChildren
-  '/index_': typeof IndexRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -174,7 +165,6 @@ export interface FileRouteTypes {
     | '/avaliacoes'
     | '/enquete'
     | '/estilos'
-    | '/index'
     | '/portfolio'
     | '/privacidade'
     | '/reset-password'
@@ -192,7 +182,6 @@ export interface FileRouteTypes {
     | '/avaliacoes'
     | '/enquete'
     | '/estilos'
-    | '/index'
     | '/portfolio'
     | '/privacidade'
     | '/reset-password'
@@ -210,7 +199,6 @@ export interface FileRouteTypes {
     | '/avaliacoes'
     | '/enquete'
     | '/estilos'
-    | '/index_'
     | '/portfolio'
     | '/privacidade'
     | '/reset-password'
@@ -229,7 +217,6 @@ export interface RootRouteChildren {
   AvaliacoesRoute: typeof AvaliacoesRoute
   EnqueteRoute: typeof EnqueteRoute
   EstilosRoute: typeof EstilosRouteWithChildren
-  IndexRoute: typeof IndexRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -299,13 +286,6 @@ declare module '@tanstack/react-router' {
       path: '/estilos'
       fullPath: '/estilos'
       preLoaderRoute: typeof EstilosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/index_': {
-      id: '/index_'
-      path: '/index'
-      fullPath: '/index'
-      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -386,7 +366,6 @@ const rootRouteChildren: RootRouteChildren = {
   AvaliacoesRoute: AvaliacoesRoute,
   EnqueteRoute: EnqueteRoute,
   EstilosRoute: EstilosRouteWithChildren,
-  IndexRoute: IndexRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
