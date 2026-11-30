@@ -6,3 +6,7 @@
 - [ ] Testes de regras, navegação e fluxo real; instruções do primeiro administrador.
 
 - [ ] Integrar as cinco fotografias reais recebidas.
+
+- [ ] Autorizar o primeiro administrador informado.
+
+- [ ] Cadastrar o artista SEVEN; funcionamento real depende dos horários do estúdio.

@@ -669,7 +669,7 @@ export function AdminPage() {
                 .map((k) => (
                   <div key={k}>
                     <dt>{labels[k]}</dt>
-                    <dd>{String(data.settings[k as keyof typeof data.settings])}</dd>
+                    <dd>{String(data.settings?.[k as keyof NonNullable<typeof data.settings>])}</dd>
                   </div>
                 ))}
           </dl>
