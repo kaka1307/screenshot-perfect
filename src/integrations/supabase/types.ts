@@ -121,9 +121,51 @@ export type Database = {
           },
         ]
       }
+      availability_day_overrides: {
+        Row: {
+          artist_id: string
+          closed: boolean
+          date: string
+          duration_minutes: number
+          end_time: string
+          id: string
+          interval_minutes: number
+          start_time: string
+        }
+        Insert: {
+          artist_id: string
+          closed?: boolean
+          date: string
+          duration_minutes?: number
+          end_time?: string
+          id?: string
+          interval_minutes?: number
+          start_time?: string
+        }
+        Update: {
+          artist_id?: string
+          closed?: boolean
+          date?: string
+          duration_minutes?: number
+          end_time?: string
+          id?: string
+          interval_minutes?: number
+          start_time?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "availability_day_overrides_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "artists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       availability_rules: {
         Row: {
           artist_id: string
+          duration_minutes: number | null
           end_time: string
           id: string
           interval_minutes: number
@@ -132,6 +174,7 @@ export type Database = {
         }
         Insert: {
           artist_id: string
+          duration_minutes?: number | null
           end_time: string
           id?: string
           interval_minutes?: number
@@ -140,6 +183,7 @@ export type Database = {
         }
         Update: {
           artist_id?: string
+          duration_minutes?: number | null
           end_time?: string
           id?: string
           interval_minutes?: number
@@ -486,6 +530,13 @@ export type Database = {
       lookup_booking: {
         Args: { p_code: string; p_email: string }
         Returns: Json
+      }
+      schedule_candidates: {
+        Args: { p_artist: string; p_from: string; p_to: string }
+        Returns: {
+          ends_at: string
+          starts_at: string
+        }[]
       }
       set_artist_styles: {
         Args: { p_artist: string; p_styles: string[] }

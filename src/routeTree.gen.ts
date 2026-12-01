@@ -22,8 +22,8 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as ArtistasSlugRouteImport } from './routes/artistas.$slug'
-import { Route as EstilosSlugRouteImport } from './routes/estilos.$slug'
+import { Route as ArtistasSlugRouteImport } from './routes/artistas_.$slug'
+import { Route as EstilosSlugRouteImport } from './routes/estilos_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -91,14 +91,14 @@ const SobreRoute = SobreRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtistasSlugRoute = ArtistasSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ArtistasRoute,
+  id: '/artistas_/$slug',
+  path: '/artistas/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EstilosSlugRoute = EstilosSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => EstilosRoute,
+  id: '/estilos_/$slug',
+  path: '/estilos/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -106,11 +106,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/agendamento': typeof AgendamentoRoute
   '/agendar': typeof AgendarRoute
-  '/artistas': typeof ArtistasRouteWithChildren
+  '/artistas': typeof ArtistasRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
-  '/estilos': typeof EstilosRouteWithChildren
+  '/estilos': typeof EstilosRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -123,11 +123,11 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/agendamento': typeof AgendamentoRoute
   '/agendar': typeof AgendarRoute
-  '/artistas': typeof ArtistasRouteWithChildren
+  '/artistas': typeof ArtistasRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
-  '/estilos': typeof EstilosRouteWithChildren
+  '/estilos': typeof EstilosRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -141,17 +141,17 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/agendamento': typeof AgendamentoRoute
   '/agendar': typeof AgendarRoute
-  '/artistas': typeof ArtistasRouteWithChildren
+  '/artistas': typeof ArtistasRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
   '/enquete': typeof EnqueteRoute
-  '/estilos': typeof EstilosRouteWithChildren
+  '/estilos': typeof EstilosRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/artistas/$slug': typeof ArtistasSlugRoute
-  '/estilos/$slug': typeof EstilosSlugRoute
+  '/artistas_/$slug': typeof ArtistasSlugRoute
+  '/estilos_/$slug': typeof EstilosSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,8 +203,8 @@ export interface FileRouteTypes {
     | '/privacidade'
     | '/reset-password'
     | '/sobre'
-    | '/artistas/$slug'
-    | '/estilos/$slug'
+    | '/artistas_/$slug'
+    | '/estilos_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -212,15 +212,17 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AgendamentoRoute: typeof AgendamentoRoute
   AgendarRoute: typeof AgendarRoute
-  ArtistasRoute: typeof ArtistasRouteWithChildren
+  ArtistasRoute: typeof ArtistasRoute
   AuthRoute: typeof AuthRoute
   AvaliacoesRoute: typeof AvaliacoesRoute
   EnqueteRoute: typeof EnqueteRoute
-  EstilosRoute: typeof EstilosRouteWithChildren
+  EstilosRoute: typeof EstilosRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SobreRoute: typeof SobreRoute
+  ArtistasSlugRoute: typeof ArtistasSlugRoute
+  EstilosSlugRoute: typeof EstilosSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -316,60 +318,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/artistas/$slug': {
-      id: '/artistas/$slug'
-      path: '/$slug'
+    '/artistas_/$slug': {
+      id: '/artistas_/$slug'
+      path: '/artistas/$slug'
       fullPath: '/artistas/$slug'
       preLoaderRoute: typeof ArtistasSlugRouteImport
-      parentRoute: typeof ArtistasRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/estilos/$slug': {
-      id: '/estilos/$slug'
-      path: '/$slug'
+    '/estilos_/$slug': {
+      id: '/estilos_/$slug'
+      path: '/estilos/$slug'
       fullPath: '/estilos/$slug'
       preLoaderRoute: typeof EstilosSlugRouteImport
-      parentRoute: typeof EstilosRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface ArtistasRouteChildren {
-  ArtistasSlugRoute: typeof ArtistasSlugRoute
-}
-
-const ArtistasRouteChildren: ArtistasRouteChildren = {
-  ArtistasSlugRoute: ArtistasSlugRoute,
-}
-
-const ArtistasRouteWithChildren = ArtistasRoute._addFileChildren(
-  ArtistasRouteChildren,
-)
-
-interface EstilosRouteChildren {
-  EstilosSlugRoute: typeof EstilosSlugRoute
-}
-
-const EstilosRouteChildren: EstilosRouteChildren = {
-  EstilosSlugRoute: EstilosSlugRoute,
-}
-
-const EstilosRouteWithChildren =
-  EstilosRoute._addFileChildren(EstilosRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AgendamentoRoute: AgendamentoRoute,
   AgendarRoute: AgendarRoute,
-  ArtistasRoute: ArtistasRouteWithChildren,
+  ArtistasRoute: ArtistasRoute,
   AuthRoute: AuthRoute,
   AvaliacoesRoute: AvaliacoesRoute,
   EnqueteRoute: EnqueteRoute,
-  EstilosRoute: EstilosRouteWithChildren,
+  EstilosRoute: EstilosRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SobreRoute: SobreRoute,
+  ArtistasSlugRoute: ArtistasSlugRoute,
+  EstilosSlugRoute: EstilosSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

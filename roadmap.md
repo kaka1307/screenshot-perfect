@@ -10,3 +10,10 @@
 - [ ] Autorizar o primeiro administrador informado.
 
 - [ ] Cadastrar o artista SEVEN; funcionamento real depende dos horários do estúdio.
+
+## Atualização de dezembro
+- [ ] Aplicar preto e roxo preservando fotos e recursos.
+- [ ] Adicionar segundo administrador sem remover o atual.
+- [ ] Acrescentar estilos Dark e Suminagashi sem apagar estilos vinculados.
+- [ ] Aprimorar agenda autogerenciável e abertura de dias específicos.
+- [ ] Corrigir navegação de detalhes e testar reservas, bloqueios, duplicação e permissões.

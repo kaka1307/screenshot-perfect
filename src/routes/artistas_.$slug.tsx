@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArtistsPage } from "@/components/seven/public-pages";
 import { publicQuery, pageHead } from "@/lib/seven/data";
-export const Route = createFileRoute("/artistas/$slug")({
+export const Route = createFileRoute("/artistas_/$slug")({
   loader: async ({ context, params }) => {
     const data = await context.queryClient.ensureQueryData(publicQuery);
     const item = data.artists.find((s) => s.slug === params.slug);

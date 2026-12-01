@@ -29,6 +29,13 @@
       "when": 1796005577367,
       "tag": "0003_secure_initial_administrator",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796085193141,
+      "tag": "0004_artist_schedule_day_overrides",
+      "breakpoints": true
     }
   ]
 }
