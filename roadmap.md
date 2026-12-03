@@ -1,4 +1,7 @@
 # Seven Tattoo
+## Correção solicitada durante a pausa
+- [x] Corrigir a serialização do cache no carregamento inicial e verificar testes e prévia; demais alterações permanecem pausadas.
+
 - [ ] Identidade visual e todas as páginas públicas.
 - [ ] Banco seguro, reservas transacionais e cinco bloqueios iniciais.
 - [ ] Administração de reservas, disponibilidade, conteúdo e configurações.

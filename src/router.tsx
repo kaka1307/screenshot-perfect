@@ -10,8 +10,10 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    dehydrate: () => ({ queryState: dehydrate(queryClient) }),
-    hydrate: (state) => { hydrate(queryClient, state.queryState); },
+    // The router requires a serializable payload; Query's cache types contain unknown.
+    // This app caches JSON data, so transfer it as JSON rather than weakening type checks.
+    dehydrate: () => ({ queryState: JSON.stringify(dehydrate(queryClient)) }),
+    hydrate: (state) => { hydrate(queryClient, JSON.parse(state.queryState)); },
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
   });
