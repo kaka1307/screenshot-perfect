@@ -5,7 +5,7 @@ export const Route = createFileRoute("/agendamento")({
   head: () =>
     pageHead(
       "Consultar agendamento",
-      "Consulte sua solicitação na Seven Tattoo com seu código e e-mail.",
+      "Consulte sua solicitação no Seven Tattoo com seu código e e-mail.",
     ),
   component: LookupPage,
 });

@@ -27,7 +27,7 @@ export function HomePage() {
           {data.settings?.hero_image_url ? (
             <img
               src={data.settings.hero_image_url}
-              alt="Tatuador da Seven Tattoo trabalhando em uma tatuagem"
+              alt="Borboleta em preto com traços ornamentais nas costas, trabalho do Seven"
               fetchPriority="high"
             />
           ) : (
@@ -37,24 +37,19 @@ export function HomePage() {
         <div className="hero-shade" />
         <div className="hero-content">
           <div className="hero-eyebrow">
-            <span /> ARTE AUTORAL. IDENTIDADE PERMANENTE.
+            <span /> TATUAGEM AUTORAL / SEM MOLDE
           </div>
-          <div className="hero-wordmark">SEVEN TATTOO</div>
-          <h1>
-            Sua pele.
-            <br />
-            Sua história.
-            <br />
-            <em>Nossa arte.</em>
-          </h1>
+          <h1 className="urban-wordmark">SEVEN<span>✳</span></h1>
+          <div className="hero-signature">TATTOO / ARTE FORA DO ÓBVIO</div>
+          <h2 className="hero-statement">Sua pele.<br /><em>Sem padrão.</em></h2>
           <p>
-            Transformamos ideias em arte permanente,
-            <br className="desktop-break" /> com técnica, personalidade e precisão.
+            Preto na pele. Liberdade no traço.
+            <br className="desktop-break" /> Uma tatuagem com a sua identidade e a assinatura do Seven.
           </p>
           <div className="hero-actions">
             <Button asChild size="lg">
               <Link to="/agendar">
-                AGENDAR MINHA TATUAGEM <ArrowUpRight />
+                AGENDAR COM O SEVEN <ArrowUpRight />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
@@ -65,40 +60,40 @@ export function HomePage() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>FEITA PARA VOCÊ. FEITA PARA PERMANECER.</span>
+          <span>INDEPENDENTE NA ARTE. PERMANENTE NA PELE.</span>
           <a href="#studio" aria-label="Conhecer o estúdio">
             <ArrowDown size={18} />
           </a>
-          <span>ESTÚDIO DE TATUAGEM · BRASIL</span>
+          <span>SEVEN / TATTOO ARTIST</span>
         </div>
       </section>
       <div className="manifesto-strip">
-        <span>ARTE</span>
+        <span>SEM MOLDE</span>
         <span className="strip-star">✳</span>
-        <span>IDENTIDADE</span>
+        <span>SEM CÓPIA</span>
         <span className="strip-star">✳</span>
-        <span>EXPRESSÃO</span>
+        <span>SÓ IDENTIDADE</span>
         <span className="strip-star">✳</span>
         <span>SEVEN TATTOO</span>
       </div>
       <section className="studio-section section-wrap" id="studio">
         <div>
-          <span className="eyebrow">01 / O ESTÚDIO</span>
+          <span className="eyebrow">01 / O UNIVERSO DO SEVEN</span>
           <h2>
-            Mais que tatuagens.
+            Não é sobre caber.
             <br />
-            <em>Expressão de identidade.</em>
+            <em>É sobre ser.</em>
           </h2>
           <p>
-            Acreditamos que uma tatuagem começa muito antes do primeiro traço. Começa na sua
-            história, no que você sente e no que escolhe levar consigo.
+            Uma tatuagem começa no que te move. Nas referências que você carrega, na sua
+            história e no que você não precisa explicar para ninguém.
           </p>
           <p>
-            Na Seven Tattoo, cada ideia recebe um olhar atento. Arte, cuidado e precisão se
-            encontram para criar algo verdadeiramente seu.
+            Com o Seven, essa ideia encontra um traço próprio. Composições escuras, movimento
+            e contraste — sem deixar de lado o cuidado com cada detalhe.
           </p>
           <Link to="/sobre" className="text-link">
-            CONHEÇA A SEVEN <ArrowUpRight />
+            CONHEÇA O SEVEN <ArrowUpRight />
           </Link>
         </div>
         <div className="studio-image">
@@ -143,9 +138,9 @@ export function HomePage() {
           <div>
             <span className="eyebrow">03 / PORTFÓLIO</span>
             <h2>
-              Histórias que
+              Direto da pele.
               <br />
-              <em>ganharam forma.</em>
+              <em>Sem filtro de estilo.</em>
             </h2>
           </div>
           <Link to="/portfolio" className="text-link">
@@ -171,16 +166,14 @@ export function HomePage() {
         </div>
       </section>
       <section className="artist-band section-wrap">
-        <span className="eyebrow">04 / ARTISTAS</span>
+        <span className="eyebrow">04 / QUEM ASSINA</span>
         <h2>
-          Quem transforma sua
-          <br />
-          história em <em>arte.</em>
+          O traço tem nome.<br /><em>Seven.</em>
         </h2>
-        <p>Conheça os olhares e as especialidades por trás de cada traço.</p>
+        <p>Uma visão própria. Uma criação que começa com você.</p>
         <Button asChild variant="outline" size="lg">
           <Link to="/artistas">
-            CONHECER OS ARTISTAS <ArrowUpRight />
+            CONHECER O SEVEN <ArrowUpRight />
           </Link>
         </Button>
       </section>
@@ -230,14 +223,14 @@ export function AboutPage() {
     <>
       <div className="section-wrap">
         <PageIntro
-          eyebrow="A ESSÊNCIA SEVEN"
-          title="Mais que tatuagens. Expressão de identidade."
-          description="Arte que nasce da sua história e encontra um lugar na sua pele."
+          eyebrow="O UNIVERSO DO SEVEN"
+          title="Fora do óbvio. Dentro da pele."
+          description="Um olhar independente. Arte que não precisa se encaixar."
         />
         <div className="about-grid">
           <Photo
             src={data.settings?.about_image_url ?? null}
-            alt="Trabalho artístico realizado na Seven Tattoo"
+            alt="Composição escura em preto realizada pelo Seven"
           />
           <div>
             <h2>
@@ -246,7 +239,7 @@ export function AboutPage() {
               tem <em>significado.</em>
             </h2>
             <p>
-              A Seven Tattoo é um espaço de expressão. Ouvimos suas ideias, respeitamos sua
+              O Seven Tattoo é um espaço de expressão. Ouvimos suas ideias, respeitamos sua
               individualidade e trabalhamos cada composição com criatividade e atenção.
             </p>
             <p>
@@ -361,7 +354,7 @@ export function PortfolioPage({
     <div className="section-wrap">
       <PageIntro
         eyebrow="TRABALHOS SEVEN"
-        title="Arte que permanece."
+        title="O traço. A pele. O Seven."
         description="Cada pele, uma composição. Cada tatuagem, uma história única."
       />
       <div className="filter-bar" aria-label="Filtrar por estilo">
@@ -455,11 +448,12 @@ export function ArtistsPage({ slug }: { slug?: string }) {
       <>
         <div className="section-wrap">
           <PageIntro eyebrow="ARTISTA SEVEN" title={artist.name} description={artist.bio} />
-          <Photo src={artist.image_url} alt={artist.name} className="artist-cover" />
+          <Photo src={artist.image_url} alt={`Detalhe de tatuagem de ${artist.name}`} className="artist-cover" />
+          <span className="image-caption">A ASSINATURA DO SEVEN, NA PELE.</span>
           <div className="detail-actions">
             <Button asChild size="lg">
               <Link to="/agendar" search={{ artista: artist.slug }}>
-                AGENDAR COM {artist.name.toUpperCase()} <ArrowUpRight />
+                AGENDAR COM O {artist.name.toUpperCase()} <ArrowUpRight />
               </Link>
             </Button>
           </div>
@@ -471,14 +465,14 @@ export function ArtistsPage({ slug }: { slug?: string }) {
     <div className="section-wrap">
       <PageIntro
         eyebrow="QUEM DÁ VIDA À ARTE"
-        title={slug ? "Artista não encontrado." : "Olhares únicos. Arte autoral."}
+        title={slug ? "Artista não encontrado." : "O Seven. Uma visão própria."}
         description="Personalidade, técnica e criação em cada traço."
       />
       {data.artists.length ? (
         <div className="styles-grid">
           {data.artists.map((a) => (
             <Link to="/artistas/$slug" params={{ slug: a.slug }} className="style-card" key={a.id}>
-              <Photo src={a.image_url} alt={a.name} />
+              <Photo src={a.image_url} alt={`Detalhe de tatuagem de ${a.name}`} />
               <h2>
                 {a.name}
                 <ArrowUpRight />
@@ -576,7 +570,7 @@ export function PrivacyPage() {
       </p>
       <h2>Contato e informações do controlador</h2>
       <p>
-        O canal de contato da Seven Tattoo é o WhatsApp oficial. Dados jurídicos e endereço do
+        O canal de contato do Seven Tattoo é o WhatsApp oficial. Dados jurídicos e endereço do
         controlador serão acrescentados pelo estúdio antes da divulgação definitiva desta política.
       </p>
       <a

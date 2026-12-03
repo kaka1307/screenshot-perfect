@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seven/data";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/auth")({
-  head: () => pageHead("Acesso", "Acesso autorizado à administração da Seven Tattoo."),
+  head: () => pageHead("Acesso", "Acesso autorizado à administração do Seven Tattoo."),
   component: Auth,
 });
 function Auth() {

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/agendar")({
   head: () =>
     pageHead(
       "Agendar sua tatuagem",
-      "Solicite um horário com a Seven Tattoo. Sua pele, sua história, nossa arte.",
+      "Solicite um horário com o Seven Tattoo. Sua pele, sua história, nossa arte.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(publicQuery),
   component: Page,

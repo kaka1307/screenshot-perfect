@@ -5,7 +5,7 @@ export const Route = createFileRoute("/privacidade")({
   head: () =>
     pageHead(
       "Política de privacidade",
-      "Informações sobre o tratamento de dados pessoais na Seven Tattoo.",
+      "Informações sobre o tratamento de dados pessoais no Seven Tattoo.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(publicQuery),
   component: PrivacyPage,

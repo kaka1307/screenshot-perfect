@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Menu, X, MessageCircle, Instagram } from "lucide-react";
@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 import { publicQuery } from "@/lib/seven/data";
 import { whatsappLink } from "@/lib/seven/schema";
 const nav = [
-  ["/sobre", "O ESTÚDIO"],
+  ["/sobre", "O UNIVERSO"],
   ["/estilos", "ESTILOS"],
   ["/portfolio", "PORTFÓLIO"],
-  ["/artistas", "ARTISTAS"],
+  ["/artistas", "O SEVEN"],
   ["/enquete", "DESCUBRA SEU ESTILO"],
 ] as const;
 export function Brand() {
@@ -22,7 +22,7 @@ export function Brand() {
     </span>
   );
 }
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { data } = useQuery(publicQuery);
@@ -78,9 +78,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <Brand />
           </Link>
           <p>
-            Arte na pele.
+            Fora do óbvio.
             <br />
-            <em>Identidade para a vida.</em>
+            <em>Dentro da pele.</em>
           </p>
           <a href={wa} target="_blank" rel="noreferrer" className="text-link">
             VAMOS CONVERSAR <ArrowUpRight />

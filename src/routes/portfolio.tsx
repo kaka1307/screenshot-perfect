@@ -4,7 +4,7 @@ import { PortfolioPage } from "@/components/seven/public-pages";
 import { publicQuery, pageHead } from "@/lib/seven/data";
 export const Route = createFileRoute("/portfolio")({
   validateSearch: z.object({ estilo: z.string().optional() }),
-  head: () => pageHead("Portfólio", "Tatuagens reais da Seven Tattoo. Arte que permanece."),
+  head: () => pageHead("Portfólio", "Tatuagens reais do Seven Tattoo. Arte que permanece."),
   loader: ({ context }) => context.queryClient.ensureQueryData(publicQuery),
   component: Page,
 });

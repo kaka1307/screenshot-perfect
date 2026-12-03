@@ -51,5 +51,5 @@ export const statuses: Record<string, string> = {
 };
 export const whatsappLink = (
   number: string,
-  message = "Olá! Vim pelo site da Seven Tattoo e gostaria de conversar sobre minha tatuagem.",
+  message = "Olá! Vim pelo site do Seven Tattoo e gostaria de conversar sobre minha tatuagem.",
 ) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;

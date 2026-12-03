@@ -1108,7 +1108,7 @@ function BookingDetail({
         className="text-link"
         href={whatsappLink(
           booking.whatsapp.startsWith("55") ? booking.whatsapp : "55" + booking.whatsapp,
-          `Olá, ${booking.name}! Somos da Seven Tattoo. Vamos conversar sobre sua solicitação ${booking.code}?`,
+          `Olá, ${booking.name}! Aqui é do Seven Tattoo. Vamos conversar sobre sua solicitação ${booking.code}?`,
         )}
         target="_blank"
         rel="noreferrer"

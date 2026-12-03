@@ -5,7 +5,7 @@ export const Route = createFileRoute("/enquete")({
   head: () =>
     pageHead(
       "Descubra seu estilo",
-      "Qual tatuagem combina com você? Encontre sua inspiração na Seven Tattoo.",
+      "Qual tatuagem combina com você? Encontre sua inspiração no Seven Tattoo.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(publicQuery),
   component: QuizPage,

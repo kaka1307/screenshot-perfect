@@ -1,4 +1,9 @@
 # Seven Tattoo
+## Fotos e identidade do Seven
+- [x] Substituir as imagens públicas pelas oito fotos recebidas, preservando o gerenciamento de conteúdo.
+- [x] Aplicar uma direção urbana e autoral e corrigir referências para “o Seven”.
+- [x] Verificar fotos, navegação e galeria no celular e computador.
+
 ## Correção solicitada durante a pausa
 - [x] Corrigir a serialização do cache no carregamento inicial e verificar testes e prévia; demais alterações permanecem pausadas.
 
